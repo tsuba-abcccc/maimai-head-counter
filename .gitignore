@@ -1,0 +1,43 @@
+# Optional local configuration
+*.secret.h
+.env
+.env.*
+!.env.example
+
+# Arduino build output
+build/
+out/
+*.bin
+*.elf
+*.hex
+*.map
+*.eep
+*.lst
+*.sym
+*.d
+*.o
+*.a
+
+# Arduino IDE / CLI local state
+sketch.yaml
+*.autosave
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Codex local metadata
+.agents/
+.codex/
