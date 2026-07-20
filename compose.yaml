@@ -1,0 +1,25 @@
+services:
+  counter-api:
+    build:
+      context: ./server
+    container_name: m5-counter-api
+    restart: unless-stopped
+    environment:
+      COUNTER_DB_PATH: /app/data/counter.db
+      MAX_PER_MACHINE: ${MAX_PER_MACHINE:-20}
+      ONLINE_TIMEOUT_SECONDS: ${ONLINE_TIMEOUT_SECONDS:-30}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+    ports:
+      - "${COUNTER_BIND_IP:-0.0.0.0}:${COUNTER_PORT:-8080}:8080"
+    volumes:
+      - ./server/data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz')"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -22,6 +22,12 @@ out/
 sketch.yaml
 *.autosave
 
+# Python server
+__pycache__/
+*.py[cod]
+.venv/
+server/data/
+
 # PlatformIO
 .pio/
 .pioenvs/
